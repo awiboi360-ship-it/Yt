@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "LongPlay — YouTube Without Shorts",
+  "version": "1.0.0",
+  "description": "Removes Shorts shelves, sidebar links, and short videos across YouTube and pairs seamlessly with your LongPlay web app.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "LongPlay — YouTube Without Shorts",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+/* LongPlay — YouTube Without Shorts (pre-paint CSS rules) */
+
+/* Hide Shorts shelves on Home, Subscriptions, Search, and Channel pages */
+html.lp-enabled.lp-hide-shelves ytd-rich-shelf-renderer[is-shorts],
+html.lp-enabled.lp-hide-shelves ytd-reel-shelf-renderer,
+html.lp-enabled.lp-hide-shelves ytm-reel-shelf-renderer,
+html.lp-enabled.lp-hide-shelves ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.lp-enabled.lp-hide-shelves ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+html.lp-enabled.lp-hide-shelves ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+html.lp-enabled.lp-hide-shelves grid-shelf-view-model:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* Hide Shorts navigation entries in Desktop & Mobile YouTube */
+html.lp-enabled.lp-hide-nav ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.lp-enabled.lp-hide-nav ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html.lp-enabled.lp-hide-nav ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.lp-enabled.lp-hide-nav yt-tab-shape[tab-title="Shorts"],
+html.lp-enabled.lp-hide-nav ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+html.lp-enabled.lp-hide-nav ytd-guide-entry-renderer:has(yt-formatted-string[title="Shorts"]) {
+  display: none !important;
+}
+
+/* Hide individual videos flagged by content.js (duration, /shorts/ link, or #shorts) */
+html.lp-enabled [data-lp-hidden="short"] {
+  display: none !important;
+}
+
+/* Subtle "Open in LongPlay" button injected on /watch pages */
+#lp-open-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  margin-left: 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  background: rgba(200, 30, 30, 0.1);
+  color: #c81e1e;
+  font-family: "DM Sans", "Roboto", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+
+html[dark] #lp-open-button,
+html.dark #lp-open-button {
+  background: rgba(229, 57, 53, 0.18);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+#lp-open-button:hover {
+  background: rgba(200, 30, 30, 0.18);
+}
+
+#lp-open-button:active {
+  transform: scale(0.97);
+}

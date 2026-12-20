@@ -1,0 +1,6 @@
+{
+  "name": "LongPlay",
+  "description": "A calm, Shorts-free YouTube website with Google sign-in, your subscriptions, personalized feed, playlists, search, comments, and full-length playback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

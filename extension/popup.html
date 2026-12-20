@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LongPlay</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="brand-name">LongPlay</span>
+      </div>
+      <label class="switch" title="Enable Shorts blocker">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <main class="body">
+      <p id="stats" class="stats">Checking current tab…</p>
+
+      <div class="group">
+        <label class="row">
+          <span>Hide Shorts shelves</span>
+          <input type="checkbox" id="hideShelves" />
+        </label>
+        <label class="row">
+          <span>Hide Shorts sidebar &amp; tabs</span>
+          <input type="checkbox" id="hideNav" />
+        </label>
+        <label class="row">
+          <span>Redirect /shorts/ links</span>
+          <input type="checkbox" id="redirectShorts" />
+        </label>
+        <div class="sub-row" id="redirectTargetRow">
+          <span>Open redirected Shorts in</span>
+          <select id="redirectTarget">
+            <option value="watch">Classic watch player</option>
+            <option value="longplay">LongPlay web app</option>
+          </select>
+        </div>
+        <label class="row">
+          <span>Filter #shorts hashtags</span>
+          <input type="checkbox" id="filterHashtags" />
+        </label>
+        <label class="row">
+          <span>Filter videos by length</span>
+          <input type="checkbox" id="hideByDuration" />
+        </label>
+        <div class="sub-row" id="cutoffRow">
+          <span>Hide videos ≤</span>
+          <select id="cutoffSeconds">
+            <option value="60">1 min</option>
+            <option value="90">90 sec</option>
+            <option value="180">3 min</option>
+            <option value="300">5 min</option>
+            <option value="600">10 min</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="group">
+        <label class="row">
+          <span>Show &ldquo;Open in LongPlay&rdquo; on watch pages</span>
+          <input type="checkbox" id="showOpenInLongPlay" />
+        </label>
+        <div class="field">
+          <label for="longPlayUrl">LongPlay app URL</label>
+          <input
+            type="url"
+            id="longPlayUrl"
+            placeholder="https://your-longplay-url.run.app"
+            spellcheck="false"
+          />
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <button type="button" id="openApp" class="primary-btn">Open LongPlay</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
